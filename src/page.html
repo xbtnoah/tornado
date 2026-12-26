@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Steer a tornado</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#120e14;color:#f4ece0;font:600 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;opacity:0;transition:opacity 1.2s}.ready canvas{opacity:1}
+#tip{position:fixed;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:#0d0a10b8;font-size:15px;white-space:nowrap;transition:opacity .6s;pointer-events:none}.touched #tip{opacity:0}
+#bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;width:max-content;max-width:calc(100vw - 20px);padding:10px 14px;border-radius:16px;background:#0d0a10c4;transition:opacity .3s}
+.clean #bar,.clean #tip{opacity:0;pointer-events:none}.clean{cursor:none}
+label{display:flex;align-items:center;gap:8px}input{width:92px;accent-color:#ff8a3c}.g{display:flex;gap:6px}
+button{font:inherit;color:#f4ece0;background:#ffffff14;border:0;border-radius:9px;padding:9px 12px;cursor:pointer}button:hover{background:#ffffff28}button.on{background:#ff8a3c;color:#1b0e06}button:focus-visible,input:focus-visible{outline:2px solid #ffd19a;outline-offset:2px}
+@media(max-width:700px){#bar{gap:7px 10px;padding:9px}label{font-size:12px;gap:5px}input{width:62px}button{padding:9px 9px;font-size:12px}#rec{display:none}}
+#gh{position:fixed;right:16px;top:max(16px,env(safe-area-inset-top));padding:12px 18px;border-radius:99px;background:#ff8a3c;color:#1b0e06;font-size:14px;transition:opacity .3s}#gh:hover{background:#ffa463}.clean #gh{opacity:0;pointer-events:none}@media(max-width:700px){#gh{top:auto;right:10px;bottom:calc(150px + env(safe-area-inset-bottom))}}
+dialog{width:min(420px,calc(100vw - 28px));padding:26px;border:0;border-radius:20px;background:#17111a;color:#f4ece0;font-weight:500;font-size:15px;line-height:1.45}dialog::backdrop{background:#0a070cb0}
+dialog h2{margin:0 34px 6px 0;font-size:24px;line-height:1.15;text-wrap:balance}dialog p{margin:0 0 18px;color:#cdbfb8}
+.st{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 10px;min-height:50px;padding:0 18px;border-radius:12px;background:#ffffff14;color:#f4ece0;text-decoration:none;font-weight:600;font-size:15px}.st:hover{background:#ffffff26}.st.done{background:#24402c;color:#b9f0c6}
+.fld{display:block;margin:4px 0 0;font-size:15px}.fld span{display:block;margin-bottom:8px}.fld input{width:100%;min-height:50px;padding:0 14px;border:2px solid #ffffff2b;border-radius:12px;background:#0d0a10;color:#f4ece0;font:500 16px/1 inherit;font-family:inherit}.fld input::placeholder{color:#94878a}.fld input.ok{border-color:#58b573}dialog #msg{min-height:20px;margin:7px 0 6px;font-size:13px}
+#repo{margin:8px 0 0;background:#ff8a3c;color:#1b0e06}#repo:hover{background:#ffa463}#repo[aria-disabled=true]{background:#ffffff0a;color:#8d817f;cursor:not-allowed}
+#shut{position:absolute;right:14px;top:14px;width:36px;height:36px;padding:0;font-size:20px;line-height:1}a:focus-visible{outline:2px solid #ffd19a;outline-offset:2px}
+</style></head><body><canvas aria-label="A tornado you can steer across a farm"></canvas>
+<button id="gh">Get the code</button>
+<dialog id="gate" aria-labelledby="gt"><button id="shut" aria-label="Close">×</button><h2 id="gt">Get the tornado for free</h2><p>The code and the prompt I would give an AI to build it. Follow, paste the link to my post, and the repo opens.</p>
+<a class="st" id="s1" target="_blank" rel="noopener">1. Follow @xbtnoah on X</a><label class="fld" for="s2"><span>2. Paste the link to the post you came from</span><input id="s2" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/xbtnoah/status/..." aria-describedby="msg"></label><p id="msg" role="status"></p><a class="st" id="repo" target="_blank" rel="noopener" aria-disabled="true">Open the GitHub repo</a></dialog>
+<div id="tip">Drag on the field to steer the tornado</div>
+<div id="bar"><label>Size<input id="size" type="range" min=".5" max="1.9" step=".01" value="1"></label><label>Spin<input id="spin" type="range" min=".3" max="2.2" step=".01" value="1"></label><label>Lightning<input id="storm" type="range" min="0" max="1" step=".01" value=".5"></label>
+<div class="g"><button id="dark">Dusk</button><button id="blue">Day</button></div><div class="g"><button id="zap" title="L">Strike</button><button id="ray" title="X">X-ray</button><button id="auto">Autopilot</button></div><div class="g"><button id="snd" title="M">Sound on</button><button id="rec">Record 12 s</button><button id="hide" title="H">Hide</button></div></div>
+<script>/*APP*/</script></body></html>
